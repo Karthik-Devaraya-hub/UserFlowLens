@@ -1,0 +1,32 @@
+sequenceDiagram
+    title Flow: POST /orders
+
+    participant Handler
+    participant Database
+
+    Handler->>Handler: post()
+    Handler->>Handler: decorator()
+    Handler->>Handler: return fn
+    Handler->>Handler: return decorator
+    Handler->>Handler: _authenticate()
+    Handler->>Database: if not token or token not in _sessions
+    Database->>Handler: raise HTTPException(status_code=401, detail=unauthenticated)
+    Handler->>Database: return _sessions[token]
+    Database->>Handler: _validate_order()
+    Handler->>Handler: if not body.get(item) or not body.get(qty)
+    Handler->>Handler: raise HTTPException(status_code=422, detail=item and qty required)
+    Handler->>Handler: if not isinstance(body[qty], int) or body[qty] <= 0
+    Handler->>Handler: raise HTTPException(status_code=422, detail=qty must be a positive integer)
+    Handler->>Handler: _check_stock()
+    Handler->>Handler: if available < qty
+    Handler->>Handler: raise HTTPException(status_code=409, detail=fonly (available) in stock)
+    Handler->>Handler: _charge_card()
+    Handler->>Handler: if amount_usd <= 0
+    Handler->>Handler: raise HTTPException(status_code=402, detail=invalid charge amount)
+    Handler->>Handler: return fcharge-(token)-(int(amount_usd * 100))
+    Handler->>Handler: _send_confirmation()
+    Handler->>Handler: place_order()
+    Handler->>Handler: _validate_order(body)
+    Handler->>Handler: _check_stock(item, qty)
+    Handler->>Handler: _send_confirmation(username, item, qty, charge_id)
+    Handler->>Handler: return (status: placed, item: item, qty: qty, charge_id: charge_id, total_usd: amount)

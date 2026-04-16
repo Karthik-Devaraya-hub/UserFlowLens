@@ -1,0 +1,66 @@
+# .gitignore generated from pyrightconfig.json and common Python patterns
+# Adjust as needed for your workflow
+
+# Bytecode and cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Virtual environments
+.env
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Python tool caches
+.mypy_cache/
+.pytest_cache/
+.pytype/
+.cache/
+
+# Coverage and test reports
+.coverage
+coverage.xml
+htmlcov/
+.nosetests.xml
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Editor and IDE directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node modules (mentioned in pyright ignore)
+node_modules/
+
+# Pyright cache (if present)
+.pyright/
+
+# PEP 582
+__pypackages__/
+
+# Local environment files
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# Keep project files (e.g., pyrightconfig.json, pyproject.toml) tracked by Git

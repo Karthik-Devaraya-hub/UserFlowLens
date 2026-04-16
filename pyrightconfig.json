@@ -1,0 +1,19 @@
+{
+  "include": ["src", "tests", "examples"],
+  "pythonVersion": "3.12",
+  "pythonPlatform": "Windows",
+  "extraPaths": ["src"],
+  "typeCheckingMode": "basic",
+  "reportMissingModuleSource": "none",
+  "reportMissingImports": "warning",
+  "reportMissingTypeStubs": "none",
+  "reportOptionalSubscript": "none",
+  "reportOptionalMemberAccess": "none",
+  "reportAttributeAccessIssue": "none",
+  "ignore": [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.pytest_cache",
+    "**/*.egg-info"
+  ]
+}
